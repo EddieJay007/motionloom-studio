@@ -9,3 +9,12 @@ footer{display:flex;justify-content:space-between;gap:10px;padding:10px 18px;bor
 @media(max-width:1050px){.workspace{grid-template-columns:192px minmax(240px,1fr) 260px}.stage{padding:12px}.top{gap:10px}.toolbar button{font-size:11px}.panel-title,.section{padding:11px}.layer-actions button{font-size:11px}}
 @media(max-width:800px){.workspace{grid-template-columns:180px minmax(180px,1fr)}.inspector{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(150px,1fr));}.inspector>.panel-title{grid-column:1/-1}.stage{min-height:250px}.timeline-header small{display:none}}
 @media(max-width:550px){.workspace{display:flex;flex-direction:column}.preview-area{order:-1}.stage{min-height:200px}.inspector{display:block}.layer-list{min-height:0}.toolbar{width:100%}.project-title{width:100%}.transport{padding:8px;gap:4px}.transport button{font-size:11px}.preview-top{font-size:11px}.timeline-header{gap:8px}}
+
+/* Keep the preview and transport in view; long inspectors scroll independently. */
+@media(min-width:801px){
+  .workspace{height:clamp(450px,calc(100vh - 240px),690px);min-height:0;grid-template-rows:minmax(0,1fr)}
+  .panel,.preview-area{min-height:0}
+  .stage{min-height:0;overflow:hidden;padding:16px;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+  .stage canvas{width:auto;height:auto;max-width:100%;max-height:100%;min-height:0;min-width:0}
+  .preview-top,.transport{flex-shrink:0}
+}

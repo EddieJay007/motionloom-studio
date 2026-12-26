@@ -8,6 +8,8 @@ editable motion assets without installing a full motion design suite.
 
 ## Launch
 
+[Open the hosted editor](https://eddiejay007.github.io/motionloom-studio/) or run locally:
+
 ```sh
 git clone https://github.com/EddieJay007/motionloom-studio.git
 cd motionloom-studio
